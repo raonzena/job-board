@@ -15,6 +15,8 @@ npm run dev
 ```
 
 브라우저에서 [http://localhost:3000](http://localhost:3000) 을 엽니다.
+<img width="2420" height="3574" alt="job-board-omega-nine vercel app__sources=jobkorea%2Csaramin%2Crallit%2Cjumpit%2Cwanted" src="https://github.com/user-attachments/assets/f1066541-4799-484d-9818-3b0456bba18e" />
+
 
 ## 참고
 
