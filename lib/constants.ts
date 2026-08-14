@@ -1,0 +1,135 @@
+import type { JobSource } from "./types";
+
+export const PAGE_SIZE = 12;
+
+export const SOURCE_META: Record<
+  JobSource,
+  { label: string; color: string; bg: string }
+> = {
+  jobkorea: { label: "잡코리아", color: "#1868c9", bg: "#e8f1fb" },
+  saramin: { label: "사람인", color: "#0d6efd", bg: "#e7f1ff" },
+  rallit: { label: "랠릿", color: "#0f766e", bg: "#e6f4f1" },
+  jumpit: { label: "점핏", color: "#ea580c", bg: "#fff1e7" },
+  wanted: { label: "원티드", color: "#3366ff", bg: "#eef2ff" },
+};
+
+export const ALL_SOURCES: JobSource[] = [
+  "jobkorea",
+  "saramin",
+  "rallit",
+  "jumpit",
+  "wanted",
+];
+
+export const CATEGORIES = [
+  { value: "all", label: "직군 전체", keyword: "", wantedTag: undefined as number | undefined },
+  { value: "dev", label: "개발", keyword: "개발자", wantedTag: 518 },
+  { value: "data", label: "데이터", keyword: "데이터", wantedTag: 655 },
+  { value: "design", label: "디자인", keyword: "디자이너", wantedTag: 511 },
+  { value: "marketing", label: "마케팅", keyword: "마케팅", wantedTag: 523 },
+  { value: "planning", label: "기획·PM", keyword: "기획자", wantedTag: 507 },
+  { value: "sales", label: "영업", keyword: "영업", wantedTag: 530 },
+  { value: "hr", label: "인사·HR", keyword: "인사", wantedTag: 517 },
+  { value: "finance", label: "금융·재무", keyword: "금융", wantedTag: 508 },
+  { value: "cs", label: "고객지원", keyword: "고객지원", wantedTag: 510 },
+] as const;
+
+export const EXPERIENCES = [
+  { value: "all", label: "연차 전체", min: null, max: null },
+  { value: "newbie", label: "신입", min: 0, max: 0 },
+  { value: "1-3", label: "1–3년", min: 1, max: 3 },
+  { value: "4-6", label: "4–6년", min: 4, max: 6 },
+  { value: "7-9", label: "7–9년", min: 7, max: 9 },
+  { value: "10+", label: "10년 이상", min: 10, max: 99 },
+] as const;
+
+export const LOCATIONS = [
+  { value: "all", label: "지역 전체", wanted: undefined as string | undefined },
+  { value: "서울", label: "서울", wanted: "seoul" },
+  { value: "경기", label: "경기", wanted: "gyeonggi" },
+  { value: "인천", label: "인천", wanted: "incheon" },
+  { value: "부산", label: "부산", wanted: "busan" },
+  { value: "대구", label: "대구", wanted: "daegu" },
+  { value: "대전", label: "대전", wanted: "daejeon" },
+  { value: "광주", label: "광주", wanted: "gwangju" },
+  { value: "울산", label: "울산", wanted: "ulsan" },
+  { value: "세종", label: "세종", wanted: "sejong" },
+  { value: "강원", label: "강원", wanted: "gangwon" },
+  { value: "충북", label: "충북", wanted: "chungbuk" },
+  { value: "충남", label: "충남", wanted: "chungnam" },
+  { value: "전북", label: "전북", wanted: "jeonbuk" },
+  { value: "전남", label: "전남", wanted: "jeonnam" },
+  { value: "경북", label: "경북", wanted: "gyeongbuk" },
+  { value: "경남", label: "경남", wanted: "gyeongnam" },
+  { value: "제주", label: "제주", wanted: "jeju" },
+  { value: "원격", label: "원격·재택", wanted: undefined },
+] as const;
+
+export const SALARIES = [
+  { value: "all", label: "연봉 전체", min: null, max: null },
+  { value: "0-3000", label: "3,000만원 이하", min: 0, max: 3000 },
+  { value: "3000-4000", label: "3,000–4,000만원", min: 3000, max: 4000 },
+  { value: "4000-5000", label: "4,000–5,000만원", min: 4000, max: 5000 },
+  { value: "5000-6000", label: "5,000–6,000만원", min: 5000, max: 6000 },
+  { value: "6000-8000", label: "6,000–8,000만원", min: 6000, max: 8000 },
+  { value: "8000+", label: "8,000만원 이상", min: 8000, max: 99999 },
+] as const;
+
+export const RALLIT_REGION: Record<string, string> = {
+  SEOUL: "서울",
+  GANGNAM: "서울 강남구",
+  GANGDONG: "서울 강동구",
+  GANGBUK: "서울 강북구",
+  GANGSEO: "서울 강서구",
+  GWANAK: "서울 관악구",
+  GWANGJIN: "서울 광진구",
+  GURO: "서울 구로구",
+  GEUMCHEON: "서울 금천구",
+  NOWON: "서울 노원구",
+  DOBONG: "서울 도봉구",
+  DONGDAEMUN: "서울 동대문구",
+  DONGJAK: "서울 동작구",
+  MAPO: "서울 마포구",
+  SEODAEMUN: "서울 서대문구",
+  SEOCHO: "서울 서초구",
+  SEONGDONG: "서울 성동구",
+  SEONGBUK: "서울 성북구",
+  SONGPA: "서울 송파구",
+  YANGCHEON: "서울 양천구",
+  YEONGDEUNGPO: "서울 영등포구",
+  YONGSAN: "서울 용산구",
+  JUNG: "서울 중구",
+  JUNGNANG: "서울 중랑구",
+  EUNPYEONG: "서울 은평구",
+  PANGYO: "경기 성남시 판교",
+  BUNDANG: "경기 성남시 분당",
+  SUWON: "경기 수원시",
+  SEONGNAM: "경기 성남시",
+  GOYANG: "경기 고양시",
+  YONGIN: "경기 용인시",
+  ANYANG: "경기 안양시",
+  BUCHEON: "경기 부천시",
+  NAMYANGJU: "경기 남양주시",
+  HWASEONG: "경기 화성시",
+  GIMPO: "경기 김포시",
+  PAJU: "경기 파주시",
+  HANAM: "경기 하남시",
+  UIJEONGBU: "경기 의정부시",
+  INCHEON: "인천",
+  BUSAN: "부산",
+  DAEGU: "대구",
+  DAEJEON: "대전",
+  GWANGJU: "광주",
+  ULSAN: "울산",
+  SEJONG: "세종",
+  GANGWON: "강원",
+  CHUNGBUK: "충북",
+  CHUNGNAM: "충남",
+  JEONBUK: "전북",
+  JEONNAM: "전남",
+  GYEONGBUK: "경북",
+  GYEONGNAM: "경남",
+  JEJU: "제주",
+  REMOTE: "원격",
+  ETC: "기타",
+};
